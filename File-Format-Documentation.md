@@ -56,6 +56,11 @@ Next 4 bytes: Marshall data start offset.
 
 Next 4 bytes: Marshall data length.
 
+## Reference data
+4 byte the sector number.
+
+4 bytes the position of the data in the sector.
+
 ## Fixup data
 4 byte an offset.
 
