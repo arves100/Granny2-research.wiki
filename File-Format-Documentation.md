@@ -11,50 +11,72 @@ The next 4 bytes MUST BE 0 otherwise the file is threated as invalid.
 
 The next 8 bytes are unknown.
 
-## Uncompressed file information (?)
+## File Information
 First 4 bytes is the File Format version.
+
 Next 4 bytes tells us the total file size.
+
 The next 4 bytes tells us the CRC32, which is Big endian.
     CRC is computed from the end of the file to the header size?
+
 Next 4 byte is the Header size.
+
 The next 4 bytes is the Sector count.
-The next 8 bytes are a reference for something
-Same the next 8 bytes (All 00 00 00 00 ?)
-Next 4 bytes is the Tag, which is another number of tell the granny2 version, for some reason, different DLLs have a different Tag number hardcoded. It might be used for distinguish major versions.
-All the tags starts from 0x800000. If the tag is 0x800000F then the file is invalid!
+
+The next 8 bytes are a reference for something.
+
+Same the next 8 bytes are a reference for something.
+
+Next 4 bytes is the Tag, which might be used to tell specific information of the GR2 file or the version.
+All the tags starts from 0x8000000. If the tag is 0x800000F then the file is invalid!
+
 Next 16 bytes: ?
-(In file format 7, there are 16 extra unknown bytes)
+
+In file format 7, there are 16 extra unknown bytes.
 
 ## Sector information
 First 4 bytes is the Sector compression type
     0 : No compression
     1: Oodlee 0
-    2: Oodlee 1 (FF7?)
-Next 4 bytes: Offset of the sector data
-Next 4 bytes: Decompressed data length
-Next 4 bytes: Compressed data length (Might be 0x00 when compression is 0x00)
-12 unknown bytes
-Next 4 bytes: Fixup data start offset
-Next 4 bytes: Fixup data length
-Next 4 bytes: Marshall data start offset
-Next 4 bytes: Marshall data length
+    2: Oodlee 1
+
+Next 4 bytes: Offset of the sector data.
+
+Next 4 bytes: Decompressed data length.
+
+Next 4 bytes: Compressed data length (Might be the same as Decompressed data if there is no compression)
+
+12 unknown bytes.
+
+Next 4 bytes: Fixup data start offset.
+
+Next 4 bytes: Fixup data length.
+
+Next 4 bytes: Marshall data start offset.
+
+Next 4 bytes: Marshall data length.
 
 ## Fixup data
-12 byte structure that contains
-4 byte an offset
-4 byte the sector to apply
-4 byte an offset
+4 byte an offset.
 
-It it unknown what this function precicely does
+4 byte the sector to apply.
+
+4 byte an offset.
+
+
+It seems that it apply something to the sector specified in the structure, but it's unknown what this function precicely does
 
 ## Marshall data
-16 byte structure that contains
 4 unknown bytes
-4 byte an offset
-4 byte the sector to apply
+
 4 byte an offset
 
-It is unknown what this function precicely does, but it's only
-applied when the Header file is Big Endian but the sectors are
-Little Endian. (Which theorically, it can't happen on a BE file,
+4 byte the sector to apply
+
+4 byte an offset
+
+
+It seems that it apply something to the sector specified in the structure, but it's unknown what this function precicely does, it's only
+applied when the Header file is Big Endian but the sectors are Little Endian. (Which theorically, it can't happen on a BE file,
 unless compression magic)
+
