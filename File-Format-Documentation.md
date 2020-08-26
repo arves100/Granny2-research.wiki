@@ -1,8 +1,8 @@
 # File Format Specification
 
 ## Notes
-Library used: Granny 2.1.0.3
-Target File Format: 6
+- Library used: Granny 2.1.0.3
+- Target File Format: 6
 
 ## Header (32 bytes)
 The first 16 bytes are used as a magic "B8 67 B0 CA F8 6D B1 0F 84 72 8C 7E 5E 19 00 1E", if the magic matches this the file must be parsed in Little Endian.
