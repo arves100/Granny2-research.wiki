@@ -59,11 +59,11 @@ In file format 7, there are 16 extra unknown bytes.
 	};
 
 Compression types:
-    0 : No compression
-    1: Oodlee 0
-    2: Oodlee 1
-    3: Bitknit
-    4: Bitknit 2
+- 0 = No compression
+- 1 = Oodlee 0
+- 2 = Oodlee 1
+- 3 = Bitknit
+- 4 = Bitknit 2
 
 (Relocations are called Fixup in Granny2)
 
