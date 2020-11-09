@@ -1,7 +1,7 @@
 # File Format Specification
 
 ## Notes
-- Library used: Granny 2.1.0.3
+- Library used: Granny 2.1.0.3, Granny 2.4.0.10 (Metin2)
 - Target File Format: 6
 - The CRC32 is stored in Big Endian, and it should be from the beginning of Sector 0 to all the file (It should not include Header and File Information)
 
