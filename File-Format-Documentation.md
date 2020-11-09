@@ -6,13 +6,16 @@
 - The CRC32 is stored in Big Endian, and it should be from the beginning of Sector 0 to all the file (It should not include Header and File Information)
 
 ## Header (32 bytes)
-The first 16 bytes are used as a magic "B8 67 B0 CA F8 6D B1 0F 84 72 8C 7E 5E 19 00 1E", if the magic matches this the file must be parsed in Little Endian.
+	struct Header {
+		uint32_t magic[4];
+		uint32_t size;        // Size of the header
+		uint32_t format;      // Seems always 0
+		uint32_t reserved[2]; // Seems always 0
+	};
+If the magic matches "B8 67 B0 CA F8 6D B1 0F 84 72 8C 7E 5E 19 00 1E", the file is in Little Endian.
+If the magic matches "CA B0 67 B8 0F B1 6D F8 7E 8C 72 84 1E 00 19 E5" (each 4 bytes are swapped) then the file is in Big Endian.
 
-If this first 16 bytes equals to "CA B0 67 B8 0F B1 6D F8 7E 8C 72 84 1E 00 19 E5" (each 4 bytes are swapped) then the file must be parsed in BIG ENDIAN!
-
-The next 4 bytes tells us the size of Uncompressed File information.
-
-The next 4 bytes MUST BE 0 otherwise the file is threated as invalid.
+Format must be 0 otherwise the file is threated as unregonized.
 
 The next 8 bytes are unknown.
 
