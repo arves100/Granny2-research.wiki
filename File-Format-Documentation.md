@@ -43,26 +43,29 @@ Next 16 bytes: ?
 In file format 7, there are 16 extra unknown bytes.
 
 ## Sector information
-First 4 bytes is the Sector compression type
+
+	struct Section_header {
+		uint32_t compression; // 0: no compression, 1: Oodle0, 2: Oodle1
+		uint32_t data_offset; // From the start of the file
+		uint32_t data_size;   // In bytes
+		uint32_t decompressed_size; // In bytes
+		uint32_t alignment;         // Seems always 4
+		uint32_t first16bit;        // Stop0 for Oodle1
+		uint32_t first8bit;         // Stop1 for Oodle1
+		uint32_t relocations_offset;
+		uint32_t relocations_count;
+		uint32_t marshallings_offset;
+		uint32_t marshallings_count;
+	};
+
+Compression types:
     0 : No compression
     1: Oodlee 0
     2: Oodlee 1
+    3: Bitknit
+    4: Bitknit 2
 
-Next 4 bytes: Offset of the sector data.
-
-Next 4 bytes: Decompressed data length.
-
-Next 4 bytes: Compressed data length (Might be the same as Decompressed data if there is no compression)
-
-12 unknown bytes.
-
-Next 4 bytes: Fixup data start offset.
-
-Next 4 bytes: Fixup data length.
-
-Next 4 bytes: Marshall data start offset.
-
-Next 4 bytes: Marshall data length.
+(Relocations are called Fixup in Granny2)
 
 ## Reference data
 4 byte the sector number.
